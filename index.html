@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f8">
+    <title>Daylist — To-do list</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="eyebrow">A little more focus</p>
+        <h1>Your day,<br><span>in good order.</span></h1>
+        <p class="intro">Keep track of what matters. One thing at a time.</p>
+      </header>
+
+      <section class="todo-card" aria-label="To-do list">
+        <form class="add-form" id="todo-form">
+          <label class="sr-only" for="todo-input">Add a task</label>
+          <input
+            id="todo-input"
+            name="task"
+            type="text"
+            placeholder="What needs doing?"
+            autocomplete="off"
+            maxlength="200"
+            required
+          >
+          <button class="add-button" type="submit" aria-label="Add task">+</button>
+        </form>
+
+        <div class="list-toolbar">
+          <p class="task-count" id="task-count" aria-live="polite"></p>
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-button" type="button" data-filter="done" aria-pressed="false">Done</button>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+
+        <div class="list-footer">
+          <p class="save-status" id="save-status" role="status"></p>
+          <button class="clear-button" id="clear-completed" type="button" disabled>Clear completed</button>
+        </div>
+      </section>
+      <p class="page-note">Small steps still move you forward.</p>
+    </main>
+  </body>
+</html>
